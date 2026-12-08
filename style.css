@@ -182,3 +182,10 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.option-btn:disabled { cursor: default; opacity: .8; }
+.option-btn.correct-answer { border-color: #3a9a70; background: #eaf7ef; color: #17613f; }
+.option-btn.wrong-answer { border-color: #d97878; background: #fff0f0; color: #9c3434; }
+.result-score { color: var(--green); font-size: 64px; font-weight: 800; }
+.result-total { color: var(--muted); font-size: 28px; }
+#quiz-options .btn { grid-column: 1 / -1; margin: 0 auto; }
