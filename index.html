@@ -1,58 +1,101 @@
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تعلم اللغة الإيزيدية</title>
-    <link rel="stylesheet" href="style.css">
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3516282666099519"
-     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a2a">
+  <meta name="description" content="منصة أكاديمية Êzidî لتعلّم الحروف والكلمات الإيزيدية والاستماع إلى النطق والتدرّب من خلال الاختبارات.">
+  <title>Akademiya Êzidî | أكاديمية تعلّم اللغة الإيزيدية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3516282666099519" crossorigin="anonymous"></script>
 </head>
 <body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="الصفحة الرئيسية">
+        <span class="brand-mark"><img src="images/IMG_20260429_211917_056.jpg" alt="شعار الأكاديمية"></span>
+        <span class="brand-copy"><strong>Akademiya Êzidî</strong><small>بوابتك إلى اللغة والثقافة</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="language-badge"><img src="images/images.jpeg" alt=""> اللغة الإيزيدية</span>
+      </div>
+    </header>
 
-    <div class="container">
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> تعلّم • استمع • تطوّر</span>
+          <h1>اكتشف جمال <span>اللغة الإيزيدية</span></h1>
+          <p>ابدأ رحلتك التعليمية خطوة بخطوة؛ تعرّف على الحروف، تعلّم الكلمات، واستمع إلى النطق ثم اختبر ما تعلّمته.</p>
+          <div class="hero-meta">
+            <span>✦ مناسب للمبتدئين</span>
+            <span>◷ تعلّم بالوتيرة التي تناسبك</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-symbol">𐺀</div>
+          <span class="floating-letter letter-one">𐺁</span>
+          <span class="floating-letter letter-two">𐺃</span>
+          <span class="floating-letter letter-three">𐺄</span>
+        </div>
+      </section>
 
-        <header class="main-header">
-            <div class="header-logo-right">
-                <img src="images/IMG_20260429_211917_056.jpg" alt="Logo">
-                <div class="logo-subtext">Akademiya Ezidi</div>
-            </div>
-
-            <div class="header-text-center">
-                <h1>برنامج تعلم اللغة الإيزيدية</h1>
-                <h2>المرحلة الأولى: تعلّم الحروف</h2>
-                <p>اضغط على الحرف للاستماع إلى النطق الصحيح:</p>
-            </div>
-
-            <div class="header-logo-left">
-                <img src="images/images.jpeg" alt="Flag">
-            </div>
-        </header>
+      <section class="learning-panel" aria-label="محتوى الدورة">
+        <div class="section-heading">
+          <div><span class="section-kicker">مسار التعلّم</span><h2>ابدأ من هنا</h2></div>
+          <p>ثلاث خطوات بسيطة لبناء أساس قوي.</p>
+        </div>
+        <div class="steps" aria-label="مراحل التعلّم">
+          <div class="step active"><span class="step-number">01</span><span><strong>الحروف</strong><small>تعرّف على الأبجدية</small></span></div>
+          <span class="step-connector"></span>
+          <div class="step"><span class="step-number">02</span><span><strong>الكلمات</strong><small>وسّع مفرداتك</small></span></div>
+          <span class="step-connector"></span>
+          <div class="step"><span class="step-number">03</span><span><strong>الاختبار</strong><small>قيّم تقدّمك</small></span></div>
+        </div>
 
         <div id="letters-section" class="section active">
-            <div class="grid-container" id="letters-grid"></div>
-            <button class="btn" onclick="goToWords()">الانتقال إلى الكلمات ←</button>
+          <div class="content-heading">
+            <div><span class="stage-label">المرحلة الأولى</span><h2>تعلّم الحروف</h2><p>اضغط على أي حرف للاستماع إلى طريقة نطقه.</p></div>
+            <span class="content-icon">أب</span>
+          </div>
+          <div class="grid-container" id="letters-grid"></div>
+          <div class="section-footer"><span class="helper-text">🎧 استخدم الصوت للتدرّب على النطق الصحيح.</span><button class="btn" onclick="goToWords()">متابعة إلى الكلمات <span>←</span></button></div>
         </div>
 
         <div id="words-section" class="section">
-            <h2>المرحلة الثانية: تعلّم الكلمات</h2>
-            <p>اضغط على الكلمة للاستماع إلى نطقها:</p>
-            <div class="grid-container" id="words-grid"></div>
-            <button class="btn" onclick="goToQuiz()">الانتقال إلى الاختبار ←</button>
+          <div class="content-heading">
+            <div><span class="stage-label">المرحلة الثانية</span><h2>تعلّم الكلمات</h2><p>استمع إلى الكلمات وتعرّف على معانيها بالعربية والألمانية.</p></div>
+            <span class="content-icon">Aa</span>
+          </div>
+          <div class="grid-container" id="words-grid"></div>
+          <div class="section-footer"><span class="helper-text">💡 كرّر الاستماع حتى تتذكّر الكلمة.</span><button class="btn" onclick="goToQuiz()">ابدأ الاختبار <span>←</span></button></div>
         </div>
 
         <div id="quiz-section" class="section">
-            <h2>المرحلة الثالثة: الاختبار (Test)</h2>
-            <div class="quiz-container">
-                <p id="quiz-question" style="font-size: 20px; font-weight: bold;"></p>
-                <div id="quiz-word" class="yezidi-text" style="font-size: 48px; margin: 20px 0;"></div>
-                <div class="options-grid" id="quiz-options"></div>
-            </div>
-            <div id="quiz-result" style="margin-top: 20px; font-size: 18px; font-weight: bold;"></div>
+          <div class="content-heading">
+            <div><span class="stage-label">المرحلة الثالثة</span><h2>اختبر معلوماتك</h2><p>اختر المعنى الصحيح للكلمة المعروضة.</p></div>
+            <span class="content-icon">✓</span>
+          </div>
+          <div class="quiz-container">
+            <p id="quiz-question" class="quiz-question"></p>
+            <div id="quiz-word" class="yezidi-text quiz-word"></div>
+            <div class="options-grid" id="quiz-options"></div>
+          </div>
+          <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
         </div>
-    </div>
+      </section>
+    </main>
 
-    <script src="script.js"></script>
+    <footer class="site-footer">
+      <div><strong>Akademiya Êzidî</strong><span>المعرفة لغةٌ تصل بين الأجيال.</span></div>
+      <span>© <span id="current-year"></span> جميع الحقوق محفوظة</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+  <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
