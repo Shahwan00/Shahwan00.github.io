@@ -156,7 +156,6 @@ function renderLetters() {
 function goToWords() {
     document.getElementById("letters-section").classList.remove("active");
     document.getElementById("words-section").classList.add("active");
-    updateLearningSteps(1);
     renderWords();
 }
 
@@ -181,16 +180,7 @@ function renderWords() {
 function goToQuiz() {
     document.getElementById("words-section").classList.remove("active");
     document.getElementById("quiz-section").classList.add("active");
-    currentQuestionIndex = 0;
-    score = 0;
-    updateLearningSteps(2);
     loadQuestion();
-}
-
-function updateLearningSteps(activeIndex) {
-    document.querySelectorAll(".steps .step").forEach((step, index) => {
-        step.classList.toggle("active", index === activeIndex);
-    });
 }
 
 // تحميل سؤال الاختبار
@@ -204,9 +194,8 @@ function loadQuestion() {
     optionsGrid.innerHTML = "";
 
     if (currentQuestionIndex >= wordsData.length) {
-        questionText.textContent = "أحسنت! لقد أكملت الاختبار بنجاح.";
-        wordDisplay.innerHTML = `<span class="result-score">${score}</span><span class="result-total"> / ${wordsData.length}</span>`;
-        optionsGrid.innerHTML = '<button class="btn" type="button" onclick="restartQuiz()">إعادة الاختبار ↻</button>';
+        questionText.innerHTML = " ​!Gut gemacht! Du hast den Test erfolgreich bestanden    أحسنت! لقد أكملت الاختبار بنجاح.";
+        wordDisplay.innerHTML = ` Ergebnisse النتيجة: ${score} من Von ${wordsData.length}`;
         return;
     }
 
@@ -220,11 +209,16 @@ function loadQuestion() {
     playSound(currentWord.audio);
 
     // إنشاء خيارات الإجابة (الإجابة الصحيحة + خيارات عشوائية خاطئة)
-    const distractors = wordsData
-        .filter(w => w.arabic !== currentWord.arabic)
-        .map(w => w.arabic);
-    const shuffledDistractors = distractors.sort(() => Math.random() - 0.5);
-    let options = [currentWord.arabic, ...shuffledDistractors.slice(0, 3)];
+    let options = [currentWord.arabic];
+    
+    // جلب خيارات خاطئة من الكلمات الأخرى لتنويع الاختبار
+    wordsData.forEach(w => {
+        if (w.arabic !== currentWord.arabic && options.length < 4) {
+            options.push(w.arabic);
+        }
+    });
+
+    // خلط الخيارات عشوائياً ليصبح الاختبار حقيقياً
     options.sort(() => Math.random() - 0.5);
 
     // عرض أزرار الخيارات
@@ -240,11 +234,6 @@ function loadQuestion() {
 // التحقق من الإجابة
 function checkAnswer(selected, correct) {
     const resultDiv = document.getElementById("quiz-result");
-    document.querySelectorAll("#quiz-options .option-btn").forEach(button => {
-        button.disabled = true;
-        if (button.textContent === correct) button.classList.add("correct-answer");
-        if (button.textContent === selected && selected !== correct) button.classList.add("wrong-answer");
-    });
     if (selected === correct) {
         resultDiv.innerHTML = "<span style='color: #2ecc71;'> !Richtige Antwort! Gut gemacht إجابة صحيحة! أحسنت.</span>";
         score++;
@@ -255,11 +244,4 @@ function checkAnswer(selected, correct) {
     // الانتقال للسؤال التالي بعد ثانيتين لقراءة النتيجة
     currentQuestionIndex++;
     setTimeout(loadQuestion, 2000);
-}
-
-
-function restartQuiz() {
-    currentQuestionIndex = 0;
-    score = 0;
-    loadQuestion();
 }
